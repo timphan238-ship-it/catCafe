@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dohmwflnw74pn"]
+
+[ext_resource type="Script" uid="uid://b0ge5gnu7ier3" path="res://Scripts/gacha.gd" id="1_encg8"]
+
+[node name="Gacha" type="Control" unique_id=1862489562]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_encg8")
+
+[node name="Roll" type="Button" parent="." unique_id=928491443]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 591.0
+offset_right = 603.0
+offset_bottom = 622.0
+text = "Gacha"
+
+[connection signal="pressed" from="Roll" to="." method="_on_roll_pressed"]

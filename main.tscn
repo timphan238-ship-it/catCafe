@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://3kynhq6y20h8" path="res://World/Cafe/cafe.tscn" id="2_cafe"]
 [ext_resource type="Script" uid="uid://ci4li4f0851jb" path="res://Scripts/UI/debug_hud.gd" id="4_debug_hud"]
 [ext_resource type="Script" uid="uid://bpn6d5xwybg0m" path="res://Scripts/UI/game_ui.gd" id="5_game_ui"]
+[ext_resource type="PackedScene" uid="uid://dohmwflnw74pn" path="res://World/gacha.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bfvdiviyrfhl0" path="res://Scripts/Customers/customerSpawn.gd" id="6_customer_spawn"]
 
 [node name="Main" type="Node" unique_id=1199013097]
@@ -81,3 +82,5 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Upgrade to Level 2"
+
+[node name="Gacha" parent="GameUI" unique_id=1862489562 instance=ExtResource("5_lquwl")]

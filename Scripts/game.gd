@@ -30,10 +30,36 @@ var customer_limit: int = STARTING_CUSTOMER_LIMIT
 ## DUPES ARE POSSIBLE FOR NOW
 var owned_cats: Array[CatData] = []
 
+##cat gacha lists
+var common_drop_list = []
+var uncommon_drop_list = []
+var rare_drop_list = []
+var epic_drop_list = []
+var legendary_drop_list = []
 
 func _ready() -> void:
 	catalog = CatCatalog.load_all()
 	customer_catalog = CustomerCatalog.load_all()
+	for cat_name in catalog:
+		print(catalog[cat_name].rarity_name())
+		if catalog[cat_name].rarity_name() == "Common":
+			common_drop_list.append(cat_name)
+		elif catalog[cat_name].rarity_name() == "Uncommon":
+			uncommon_drop_list.append(cat_name)
+		elif catalog[cat_name].rarity_name() == "Rare":
+			rare_drop_list.append(cat_name)
+		elif catalog[cat_name].rarity_name() == "Epic":
+			epic_drop_list.append(cat_name)
+		elif catalog[cat_name].rarity_name() == "Legendary":
+			legendary_drop_list.append(cat_name)
+		else:
+			pass
+	print("common: " + str(common_drop_list))
+	print("uncommon: " + str(uncommon_drop_list))
+	print("rare: " + str(rare_drop_list))
+	print("epic: " + str(epic_drop_list))
+	print("legendary: " + str(legendary_drop_list))
+
 	for cat_id in STARTING_CAT_IDS:
 		add_cat(cat_id)
 
