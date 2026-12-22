@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ctdomwfk5qeno"]
+
+[ext_resource type="PackedScene" uid="uid://3kynhq6y20h8" path="res://World/Cafe/cafe.tscn" id="2_cafe"]
+[ext_resource type="Script" uid="uid://ci4li4f0851jb" path="res://Scripts/UI/debug_hud.gd" id="4_debug_hud"]
+[ext_resource type="Script" uid="uid://bpn6d5xwybg0m" path="res://Scripts/UI/game_ui.gd" id="5_game_ui"]
+[ext_resource type="Script" uid="uid://bfvdiviyrfhl0" path="res://Scripts/Customers/customerSpawn.gd" id="6_customer_spawn"]
+
+[node name="Main" type="Node" unique_id=1199013097]
+
+[node name="Cafe" parent="." unique_id=433936068 instance=ExtResource("2_cafe")]
+
+[node name="CustomerSpawner" type="Node" parent="." unique_id=2001228279]
+script = ExtResource("6_customer_spawn")
+
+[node name="DebugHUD" type="CanvasLayer" parent="." unique_id=157997113]
+script = ExtResource("4_debug_hud")
+
+[node name="CurrencyLabel" type="Label" parent="DebugHUD" unique_id=1897022168]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 640.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "Money  $0.00"
+
+[node name="GameUI" type="CanvasLayer" parent="." unique_id=341128566]
+script = ExtResource("5_game_ui")
+
+[node name="VisitorLabel" type="Label" parent="GameUI" unique_id=129971694]
+offset_left = 596.0
+offset_top = 62.0
+offset_right = 1136.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Visitors 0/2
+Waiting for a customer..."
+horizontal_alignment = 2
+
+[node name="LevelButton" type="Button" parent="GameUI" unique_id=1994691402]
+offset_left = 16.0
+offset_top = 60.0
+offset_right = 186.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+text = "Level 1"
+
+[node name="LevelPanel" type="PanelContainer" parent="GameUI" unique_id=879529763]
+visible = false
+offset_left = 16.0
+offset_top = 122.0
+offset_right = 436.0
+offset_bottom = 312.0
+
+[node name="Margin" type="MarginContainer" parent="GameUI/LevelPanel" unique_id=1955902035]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/LevelPanel/Margin" unique_id=500653621]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="GameUI/LevelPanel/Margin/VBox" unique_id=1400674242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Requirements for Level 2"
+
+[node name="RequirementsList" type="VBoxContainer" parent="GameUI/LevelPanel/Margin/VBox" unique_id=757749269]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UpgradeButton" type="Button" parent="GameUI/LevelPanel/Margin/VBox" unique_id=683420307]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Upgrade to Level 2"

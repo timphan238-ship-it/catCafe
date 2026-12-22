@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CatData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Cats/cat_data.gd" id="1_cat_data"]
+
+[resource]
+script = ExtResource("1_cat_data")
+id = "black_cat"
+display_name = "Black Cat"
+money_per_second = 5.0
+rarity = 2

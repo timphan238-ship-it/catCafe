@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cfo31hweax32e"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_4flbx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 14.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1294997014]
+motion_mode = 1
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1276866391]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1572828054]
+
+[node name="Body" type="ColorRect" parent="Visual" unique_id=1757376683]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.95, 0.62, 0.25, 1)
+
+[node name="Facing" type="ColorRect" parent="Visual" unique_id=2022717889]
+offset_left = -5.0
+offset_top = -4.0
+offset_right = 7.0
+offset_bottom = 4.0
+color = Color(1, 0.9, 0.7, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=695343236]

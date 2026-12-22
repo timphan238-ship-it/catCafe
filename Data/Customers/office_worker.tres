@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://b8c51w6027phl"]
+
+[ext_resource type="Script" uid="uid://djltm5y2crj4f" path="res://Scripts/Customers/customer_data.gd" id="1_customer_data"]
+
+[resource]
+script = ExtResource("1_customer_data")
+id = "office_worker"
+display_name = "Office Worker"
+money_given = 30
+level_requirement = 2

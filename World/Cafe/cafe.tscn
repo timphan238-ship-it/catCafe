@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://3kynhq6y20h8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_north"]
+size = Vector2(1155, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_south"]
+size = Vector2(1155, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_west"]
+size = Vector2(16, 614)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_east"]
+size = Vector2(16, 614)
+
+[node name="Cafe" type="Node2D" unique_id=1035040337]
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1740422691]
+offset_right = 1155.0
+offset_bottom = 646.0
+color = Color(0.55, 0.55, 0.55, 1)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1048014444]
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls" unique_id=503845500]
+position = Vector2(577.5, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallNorth" unique_id=1240446392]
+shape = SubResource("RectangleShape2D_wall_north")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallNorth" unique_id=1899960965]
+offset_left = -577.5
+offset_top = -8.0
+offset_right = 577.5
+offset_bottom = 8.0
+color = Color(0.25, 0.23, 0.22, 1)
+
+[node name="WallSouth" type="StaticBody2D" parent="Walls" unique_id=214470890]
+position = Vector2(577.5, 638)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallSouth" unique_id=506818357]
+shape = SubResource("RectangleShape2D_wall_south")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallSouth" unique_id=1640000381]
+offset_left = -577.5
+offset_top = -8.0
+offset_right = 577.5
+offset_bottom = 8.0
+color = Color(0.25, 0.23, 0.22, 1)
+
+[node name="WallWest" type="StaticBody2D" parent="Walls" unique_id=1757545771]
+position = Vector2(8, 323)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallWest" unique_id=531652961]
+shape = SubResource("RectangleShape2D_wall_west")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallWest" unique_id=1556836789]
+offset_left = -8.0
+offset_top = -307.0
+offset_right = 8.0
+offset_bottom = 307.0
+color = Color(0.25, 0.23, 0.22, 1)
+
+[node name="WallEast" type="StaticBody2D" parent="Walls" unique_id=168417057]
+position = Vector2(1147, 323)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallEast" unique_id=1054002652]
+shape = SubResource("RectangleShape2D_wall_east")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallEast" unique_id=734750629]
+offset_left = -8.0
+offset_top = -307.0
+offset_right = 8.0
+offset_bottom = 307.0
+color = Color(0.25, 0.23, 0.22, 1)
