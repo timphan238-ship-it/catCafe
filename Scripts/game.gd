@@ -93,6 +93,11 @@ func add_cat(cat_id: String) -> bool:
 func add_currency(amount: float) -> void:
 	currency += amount
 	currency_changed.emit(currency)
+	
+## Subtracts money from the player
+func subtract_currency(amount: float) -> void:
+	currency -= amount
+	currency_changed.emit(currency)
 
 # requirements for leveling live in Scripts/Progression/level_requirements.gd
 
@@ -134,3 +139,10 @@ func level_up() -> bool:
 	level_changed.emit(level)
 	currency_changed.emit(currency)
 	return true
+
+func get_current_currency() -> float:
+	return currency
+
+##Debug Funcs
+func get_current_cats_own() -> void:
+	print(owned_cats)
