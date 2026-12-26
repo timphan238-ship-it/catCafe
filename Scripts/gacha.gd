@@ -1,8 +1,21 @@
 extends Node
 
 @export var roll_cost: float = 0
+@export var gacha_pity: int = 100
+@export var gacha_pity_counter: int = 0
 
 func roll() -> void:
+	gacha_pity_counter += 1
+	$Pity.text = "Pity: %d / 100" % gacha_pity_counter
+	if gacha_pity_counter == gacha_pity:
+		if(Game.legendary_drop_list.is_empty()):
+			print("legendary drop list is empty")
+		else:
+			print(Game.legendary_drop_list[randi_range(0, Game.legendary_drop_list.size() - 1)])
+			Game.add_cat(Game.legendary_drop_list[randi_range(0, Game.legendary_drop_list.size() - 1)])
+		gacha_pity_counter = 0
+		$Pity.text = "Pity: %d / 100" % gacha_pity_counter
+		return
 	#if(randf_range(0.0000, 1) < 0.0001):
 	#	if(Game.secret_drop_list.is_empty()):
 	#		print("secret drop list is empty")
@@ -19,6 +32,7 @@ func roll() -> void:
 		else:
 			print(Game.legendary_drop_list[randi_range(0, Game.legendary_drop_list.size() - 1)])
 			Game.add_cat(Game.legendary_drop_list[randi_range(0, Game.legendary_drop_list.size() - 1)])
+			gacha_pity_counter = 0
 			#Game.get_current_cats_own()
 	elif(randf_range(0.0000, 1) < 0.01):
 		if(Game.epic_drop_list.is_empty()):
